@@ -1,0 +1,13 @@
+.DS_Store
+.env*
+*.pem
+*.key
+*.log
+node_modules/
+coverage/
+.idea/
+.vscode/
+.secrets*
+secrets.yaml
+configuration.yaml
+.storage/

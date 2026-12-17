@@ -1,0 +1,24 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test
+      - name: Build and release the single module
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir release
+          cp dist/ha-sunrise-seasons-card.js release/
+          cd release
+          node --check ha-sunrise-seasons-card.js
+          sha256sum ha-sunrise-seasons-card.js > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes ha-sunrise-seasons-card.js SHA256SUMS
