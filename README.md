@@ -4,17 +4,29 @@ Explore the next twelve months of sunrise times on a Home Assistant dashboard. H
 
 The orange marker starts the year at today. Dashed lines mark astronomical season changes. The panels show today, tomorrow, the earliest and latest sunrise, the next equinox or solstice and the calendar days remaining.
 
-## Preview
+<!-- ha-marketplace:exclude-start -->
 
-Both screenshots use a fictional observer, a simulated clock in 2032 and a generic theme.
+## Install from Home Assistant Marketplace
 
-![Light desktop graph and all six summaries](docs/light.png)
+**Home Assistant 2026.11 and later** includes Marketplace. Open Sunrise & Seasons directly with the button below.
 
-![Dark phone layout](docs/dark.png)
+[![Open Sunrise & Seasons in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=dodavies&repository=ha-sunrise-seasons-card&category=plugin)
 
-## Install with HACS
+1. Select your Home Assistant instance if prompted.
+2. Confirm the repository if asked, then select **Install**.
+3. Follow any browser reload prompt, then [add the card to your dashboard](#add-a-card).
 
-1. Copy the URL of this repository. Open HACS, then the three-dot menu and **Custom repositories**.
+You can also go to **Settings → Marketplace → Add from link** and paste the repository URL below. Choose **Dashboard card or plugin** if prompted.
+
+```text
+https://github.com/dodavies/ha-sunrise-seasons-card
+```
+
+## Legacy installation with HACS
+
+For Home Assistant versions before 2026.11 with HACS installed, use the same repository URL.
+
+1. Open HACS, then the three-dot menu and **Custom repositories**.
 2. Paste the URL, choose **Dashboard** (called **Lovelace** in older versions), and add it.
 3. Find **Sunrise & Seasons**, download the release and refresh the browser. If automatic resource registration is disabled, add the following JavaScript module in dashboard resources.
 
@@ -25,6 +37,16 @@ Both screenshots use a fictional observer, a simulated clock in 2032 and a gener
 ## Manual installation
 
 Download the JavaScript file from Releases. Put it in the Home Assistant configuration directory under `www/`. Add `/local/ha-sunrise-seasons-card.js` as a JavaScript module in dashboard resources. Refresh the browser. Use only one installation method.
+
+<!-- ha-marketplace:exclude-end -->
+
+## Preview
+
+Both screenshots use a fictional observer, a simulated clock in 2032 and a generic theme.
+
+![Light desktop graph and all six summaries](docs/light.png)
+
+![Dark phone layout](docs/dark.png)
 
 ## Add a card
 
