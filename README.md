@@ -71,7 +71,7 @@ Requires a current Home Assistant frontend and a modern browser supporting SVG, 
 
 The card reads latitude, longitude, elevation and time zone from Home Assistant in memory. It uses no network requests, telemetry, geolocation prompts or persistent storage. A daily refresh follows the configured time zone, including daylight saving transitions. The chart also updates at each season change. The device clock must be accurate.
 
-Sunrise uses NOAA solar equations with standard refraction and an elevation adjustment. Season boundaries use Meeus chapter 27 and an estimate of terrestrial time minus universal time. Southern hemisphere seasons are reversed. Times use a 24-hour clock and omit seconds. The countdown uses calendar dates and can reach zero before the event.
+Sunrise uses NOAA solar equations with standard refraction and an elevation adjustment. Season boundaries use Meeus chapter 27 and an estimate of terrestrial time minus universal time. Southern hemisphere seasons are reversed. Times use a 24-hour clock and omit seconds. The countdown uses local calendar dates. On the day a season starts, the card shows its local start time until the event, then counts down to the following season.
 
 Predictions assume an unobstructed horizon. Terrain and weather can change observed times. This version requires absolute latitude below 66 degrees and sunrise on every date in the interval. If the card shows a location warning, check the installation location and time zone.
 

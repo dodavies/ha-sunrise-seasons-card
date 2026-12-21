@@ -279,11 +279,17 @@
           " " +
           zoneName(next.instant),
       },
-      {
-        title: "Days until the next season",
-        value: String(daysUntil),
-        detail: `${next.season} begins${daysUntil === 0 ? " today" : ` in ${daysUntil} calendar day${daysUntil === 1 ? "" : "s"}`}`,
-      },
+      daysUntil === 0
+        ? {
+            title: "Season change",
+            value: `${next.season} begins today at ${hhmm(next.instant)}`,
+            detail: zoneName(next.instant),
+          }
+        : {
+            title: "Days until the next season",
+            value: String(daysUntil),
+            detail: `${next.season} begins in ${daysUntil} calendar day${daysUntil === 1 ? "" : "s"}`,
+          },
     ];
     return {
       today,
