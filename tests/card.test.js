@@ -65,3 +65,22 @@ test("invalid settings fail closed and elevation advances sunrise", () => {
       sample().rows[0].minutes,
   );
 });
+
+test("show local season start time on the event day, then resume counting", () => {
+  const uk = { latitude: 51, time_zone: "Europe/London" };
+  const before = sample("2026-12-20T23:59Z", uk);
+  assert.equal(before.summary[5].value, "1");
+  const today = sample("2026-12-21T00:00Z", uk);
+  assert.equal(today.summary[5].value, "Winter begins today at 20:50");
+  const after = sample(Math.ceil(today.next.instant), uk);
+  assert.equal(after.summary[5].value, "89");
+  assert.equal(after.next.season, "Spring");
+});
+
+test("use the local date and hemisphere for same-day wording", () => {
+  const south = sample("2026-12-21T18:00Z", {
+    latitude: -33, longitude: 151, time_zone: "Australia/Sydney",
+  });
+  assert.equal(south.today, "2026-12-22");
+  assert.equal(south.summary[5].value, "Summer begins today at 07:50");
+});
